@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gwapo Ko Question</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container" id="container">
+        <h1 id="question">Gwapo ko?</h1>
+        <div class="buttons">
+            <button id="yesBtn" onclick="handleYes()">Yes</button>
+            <button id="noBtn" onclick="handleNo()">No</button>
+        </div>
+        <div id="message" class="hidden"></div>
+    </div>
+    
+    <script>
+        let yesButtonScale = 1; // Starting scale for Yes button
+        let questionScale = 1; // Starting scale for question
+        let containerScale = 1; // Starting scale for container
+        const questionElement = document.getElementById('question');
+        const messageElement = document.getElementById('message');
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const container = document.getElementById('container');
+        
+        function handleNo() {
+            yesButtonScale *= 1.5; // Increase Yes button size by 1.5x each time
+            questionScale *= 1.3; // Increase question size by 1.3x each time
+            containerScale *= 1.2; // Increase container size by 1.2x each time
+            
+            yesBtn.style.transform = `scale(${yesButtonScale})`;
+            questionElement.style.transform = `scale(${questionScale})`;
+            container.style.transform = `scale(${containerScale})`;
+            
+            // Add smooth animation
+            yesBtn.style.transition = 'transform 0.3s ease';
+            questionElement.style.transition = 'transform 0.3s ease';
+            container.style.transition = 'transform 0.3s ease';
+            
+            // Make Yes button more prominent
+            yesBtn.style.zIndex = '10';
+            yesBtn.style.position = 'relative';
+        }
+        
+        function handleYes() {
+            // Hide the question and buttons
+            questionElement.style.display = 'none';
+            yesBtn.style.display = 'none';
+            noBtn.style.display = 'none';
+            
+            // Reset container scale to normal size for message
+            container.style.transform = 'scale(1)';
+            
+            // Show success message
+            messageElement.textContent = 'Thank you! You made the right choice! 😊';
+            messageElement.classList.remove('hidden');
+            messageElement.classList.add('success-message');
+            
+            // Ensure message stays at normal size
+            messageElement.style.transform = 'scale(1)';
+        }
+    </script>
+</body>
+</html>
